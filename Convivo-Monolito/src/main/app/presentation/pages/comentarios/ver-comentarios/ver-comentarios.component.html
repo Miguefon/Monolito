@@ -1,0 +1,71 @@
+<div class="ver-comentarios-page">
+    <div class="main-content">
+        <div class="header-row">
+            <div class="header-text">
+                <h1>Comentarios</h1>
+                <p>Gestiona tus sugerencias y quejas enviadas al administrador</p>
+            </div>
+            <button class="crear-comentario-btn" (click)="goToCrearComentario()" aria-label="Crear Comentario">
+                <span class="crear-text">Crear Comentario</span>
+            </button>
+        </div>
+        <div class="comentarios-section">
+            <h2>Mis Comentarios</h2>
+            <div class="comentario-card" *ngFor="let comentario of comentarios">
+                <div class="card-top">
+                    <div class="comentario-info">
+                        <h3>{{comentario.asunto}}</h3>
+                        <p>{{comentario.descripcion}}</p>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <div class="footer-item">
+                        <span>Relacionado: {{comentario.usuarioLigado?.nombreCompleto}}</span>
+                    </div>
+                    <div class="footer-item footer-action" *ngIf="comentario.adjuntos && comentario.adjuntos.length > 0">
+                        <button type="button" class="view-attachment-btn"
+                            aria-label="Ver archivo adjunto del comentario"
+                            (click)="openFileModal(comentario.adjuntos)">
+                            Ver archivo{{ comentario.adjuntos.length > 1 ? 's' : '' }} adjunto{{ comentario.adjuntos.length > 1 ? 's' : '' }}
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal ver archivo -->
+    <div class="modal-overlay" *ngIf="isModalOpen" (click)="closeFileModal()">
+        <div class="modal-content" (click)="$event.stopPropagation()">
+            <div class="modal-header">
+                <h3>Archivo adjunto</h3>
+                <button type="button" class="modal-close-btn" (click)="closeFileModal()" aria-label="Cerrar modal">✕</button>
+            </div>
+            <div class="modal-body">
+                <div *ngIf="currentAdjunto" class="file-section">
+                    <div class="file-info">
+                        <p class="file-name">{{ currentAdjunto.nombre_original }}</p>
+                        <p class="file-description">Archivo adjunto al comentario</p>
+                    </div>
+                    <div *ngIf="selectedAdjuntos.length > 1" class="file-list">
+                        <p class="file-list-title">Archivos adjuntos:</p>
+                        <div class="file-items">
+                            <button type="button" *ngFor="let adjunto of selectedAdjuntos; let i = index"
+                                (click)="selectAdjunto(i)"
+                                [class.active]="i === currentAdjuntoIndex"
+                                class="file-item-btn">
+                                {{ adjunto.nombre_original }}
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <a [href]="'http://localhost:3000' + currentAdjunto?.url" target="_blank" class="download-button">
+                    <mat-icon>open_in_new</mat-icon>
+                    Ver archivo
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
